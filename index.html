@@ -247,11 +247,21 @@ let fbConfig=null;
 let fbUnsubs=[];
 let fbError="";
 
+// 기본 Firebase 설정 (앱에 내장) - 매번 새로 입력할 필요 없이 바로 로그인만 하면 됩니다
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA8HGFjoy3FtoCOzwDKxx8TuN8QQPsal0s",
+  authDomain: "hunidelivery.firebaseapp.com",
+  projectId: "hunidelivery",
+  storageBucket: "hunidelivery.firebasestorage.app",
+  messagingSenderId: "119227696872",
+  appId: "1:119227696872:web:92573a996005aeddee2b5d"
+};
 function loadFirebaseConfigLocal(){
   try{
     const raw = window.localStorage.getItem("firebase-config-v1");
-    return raw ? JSON.parse(raw) : null;
-  }catch(e){ return null; }
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return DEFAULT_FIREBASE_CONFIG;
 }
 function saveFirebaseConfigLocal(cfg){
   try{ window.localStorage.setItem("firebase-config-v1", JSON.stringify(cfg)); }catch(e){}
